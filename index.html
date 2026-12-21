@@ -163,20 +163,160 @@
       .nav-btn { font-size: 0.75rem; padding: 0.4rem 0.7rem; }
       .tab-pilar { font-size: 0.8rem; padding: 0.5rem 0.9rem; }
     }
+
+    /* ============================================================
+       AREA CETAK PDF KHUSUS LKPD (HANYA TAMPIL SAAT PRINT)
+       ============================================================ */
+    #print-lkpd { display: none; }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 18mm 15mm 18mm 15mm;
+      }
+
+      /* Sembunyikan semua elemen layar */
+      body > * { display: none !important; }
+      #print-lkpd { display: block !important; }
+
+      html, body {
+        background: white !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 11pt !important;
+        color: #000 !important;
+        overflow: visible !important;
+      }
+
+      #print-lkpd {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.5;
+        overflow: visible !important;
+      }
+
+      /* Header cetak rata tengah */
+      .print-header {
+        text-align: center;
+        border-bottom: 2px solid #000;
+        padding-bottom: 8px;
+        margin-bottom: 14px;
+      }
+      .print-header h1 {
+        font-size: 14pt;
+        font-weight: 800;
+        margin: 0 0 4px 0;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .print-header h2 {
+        font-size: 12pt;
+        font-weight: 700;
+        margin: 0 0 2px 0;
+      }
+      .print-header p {
+        font-size: 10pt;
+        margin: 0;
+      }
+
+      /* Blok identitas & tiap bagian tidak boleh terpotong halaman */
+      .print-block {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        margin-bottom: 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        padding: 10px 12px;
+      }
+
+      .print-block-title {
+        font-size: 11pt;
+        font-weight: 800;
+        margin: 0 0 8px 0;
+        padding-bottom: 4px;
+        border-bottom: 1px solid #94a3b8;
+      }
+
+      .print-identitas {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px 16px;
+        font-size: 10.5pt;
+      }
+      .print-identitas .full {
+        grid-column: 1 / -1;
+      }
+      .print-row {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 4px;
+        font-size: 10.5pt;
+        align-items: flex-start;
+      }
+      .print-label {
+        font-weight: 700;
+        min-width: 140px;
+        flex-shrink: 0;
+      }
+      .print-value {
+        flex: 1;
+        border-bottom: 1px dotted #64748b;
+        min-height: 16px;
+        padding-bottom: 2px;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+
+      .print-list-item {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 4px;
+        font-size: 10.5pt;
+        align-items: flex-start;
+      }
+      .print-num {
+        font-weight: 700;
+        min-width: 20px;
+        flex-shrink: 0;
+      }
+      .print-list-text {
+        flex: 1;
+        border-bottom: 1px dotted #64748b;
+        min-height: 16px;
+        padding-bottom: 2px;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+
+      .print-sub {
+        margin-left: 26px;
+        margin-bottom: 4px;
+        font-size: 10pt;
+      }
+
+      .print-footer {
+        margin-top: 18px;
+        text-align: center;
+        font-size: 9pt;
+        color: #475569;
+        break-inside: avoid;
+      }
+
+      .no-print { display: none !important; }
+    }
   </style>
 </head>
 <body>
 
   <!-- ============================================================ -->
-  <!-- HEADER: JUDUL + TOOLBAR + NAVIGASI                           -->
+  <!-- HEADER: JUDUL + TOOLBAR + NAVIGASI (NO PRINT)               -->
   <!-- ============================================================ -->
-  <header class="header-sticky">
+  <header class="header-sticky no-print">
     <div class="max-w-5xl mx-auto px-4 py-3">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
         <h1 class="text-base md:text-lg font-extrabold bg-gradient-to-r from-sky-500 via-indigo-500 to-pink-500 bg-clip-text text-transparent">
           🚀 Petualangan Berpikir Komputasional
         </h1>
-        <div class="toolbar">
+        <div class="toolbar no-print">
           <button class="tool-btn" onclick="ubahUkuran(-1)" title="Perkecil teks">A−</button>
           <button class="tool-btn" onclick="ubahUkuran(0)" title="Reset ukuran teks">A</button>
           <button class="tool-btn" onclick="ubahUkuran(1)" title="Perbesar teks">A+</button>
@@ -186,7 +326,7 @@
         </div>
       </div>
 
-      <nav class="flex flex-wrap gap-2 justify-center">
+      <nav class="flex flex-wrap gap-2 justify-center no-print">
         <button class="nav-btn active" data-page="beranda">1. Beranda</button>
         <button class="nav-btn" data-page="kasus">2. Orientasi Masalah</button>
         <button class="nav-btn" data-page="materi">3. Eksplorasi Materi</button>
@@ -196,10 +336,10 @@
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-4 py-6">
+  <main class="max-w-5xl mx-auto px-4 py-6 no-print">
 
     <!-- ========================================================== -->
-    <!-- HALAMAN 1: BERANDA (TARGET TEKS SUDAH RAPI)                -->
+    <!-- HALAMAN 1: BERANDA                                         -->
     <!-- ========================================================== -->
     <section id="page-beranda" class="page active">
       <div class="bg-white/80 backdrop-blur rounded-2xl shadow-lg p-6 md:p-10 text-center">
@@ -211,7 +351,6 @@
           Mata Pelajaran Informatika — Kelas VII SMP — Fase D
         </p>
 
-        <!-- TUJUAN PEMBELAJARAN RAPI (SATU BARIS UTUH) -->
         <div class="bg-sky-50 border-2 border-sky-200 rounded-xl p-5 md:p-6 mb-6 text-left">
           <h3 class="font-bold text-sky-700 mb-4 text-lg flex items-center gap-2">
             <span>🎯</span> Tujuan Pembelajaran
@@ -258,7 +397,7 @@
     </section>
 
     <!-- ========================================================== -->
-    <!-- HALAMAN 2: ORIENTASI MASALAH (SINTAKS 1 PBL)               -->
+    <!-- HALAMAN 2: ORIENTASI MASALAH                              -->
     <!-- ========================================================== -->
     <section id="page-kasus" class="page">
       <div class="bg-white/80 backdrop-blur rounded-2xl shadow-lg p-6 md:p-8">
@@ -267,7 +406,7 @@
         </h2>
         <p class="text-slate-500 mb-4 text-sm">Sintaks 1 PBL — Memahami Konteks Masalah</p>
 
-        <button class="audio-btn" onclick="bacaTeks('kasus-audio')">
+        <button class="audio-btn no-print" onclick="bacaTeks('kasus-audio')">
           🔊 Bacakan Studi Kasus
         </button>
 
@@ -362,7 +501,7 @@
         </h2>
         <p class="text-slate-500 mb-4 text-sm">Sintaks 3 PBL — Membimbing Penyelidikan</p>
 
-        <button class="audio-btn" onclick="bacaTeks('materi-audio')">
+        <button class="audio-btn no-print" onclick="bacaTeks('materi-audio')">
           🔊 Bacakan Materi
         </button>
 
@@ -494,7 +633,7 @@
     </section>
 
     <!-- ========================================================== -->
-    <!-- HALAMAN 4: RUANG KERJA LKPD (DENGAN MASALAH + GAMBAR)      -->
+    <!-- HALAMAN 4: RUANG KERJA LKPD                                -->
     <!-- ========================================================== -->
     <section id="page-lkpd" class="page">
       <div class="bg-white/80 backdrop-blur rounded-2xl shadow-lg p-6 md:p-8">
@@ -503,13 +642,11 @@
         </h2>
         <p class="text-slate-500 mb-4 text-sm">Sintaks 3 & 4 PBL — Mengorganisasi & Mengembangkan Hasil</p>
 
-        <button class="audio-btn" onclick="bacaTeks('lkpd-masalah-audio')">
+        <button class="audio-btn no-print" onclick="bacaTeks('lkpd-masalah-audio')">
           🔊 Bacakan Pengingat Masalah & Panduan LKPD
         </button>
 
-        <!-- ====================================================== -->
-        <!-- RINGKASAN MASALAH & GAMBAR DI RUANG KERJA LKPD         -->
-        <!-- ====================================================== -->
+        <!-- RINGKASAN MASALAH & GAMBAR -->
         <div class="bg-orange-50 border-2 border-orange-300 rounded-xl p-5 mb-5" id="lkpd-masalah-audio">
           <h3 class="font-bold text-orange-700 text-lg mb-2">📌 Pengingat Masalah: "Poster Promosi yang Gagal Tayang Tepat Waktu"</h3>
           <p class="text-sm text-slate-700 leading-relaxed mb-3">
@@ -517,7 +654,6 @@
             Namun poster akhir mereka berantakan: warna & font tidak nyambung, harga & kontak tertinggal, foto buram, dan diedit panik 10 menit sebelum dikumpulkan.
           </p>
 
-          <!-- Gambar Perbandingan Poster di Ruang Kerja LKPD -->
           <div class="poster-compare mb-3">
             <div>
               <span class="poster-label bad">❌ Poster Berantakan</span>
@@ -568,15 +704,15 @@
           <p class="text-xs text-slate-600 mb-3">Pecahlah proyek "Membuat Poster Penjualan Produk" menjadi sub-tugas kecil yang spesifik!</p>
           <div id="lkpd-dekomposisi" class="space-y-2">
             <div class="flex gap-2">
-              <input type="text" class="input-field" placeholder="Sub-tugas 1: ...">
+              <input type="text" class="input-field dekomposisi-input" placeholder="Sub-tugas 1: ...">
               <button class="btn-secondary text-xs px-3" onclick="removeRow(this)">🗑️</button>
             </div>
             <div class="flex gap-2">
-              <input type="text" class="input-field" placeholder="Sub-tugas 2: ...">
+              <input type="text" class="input-field dekomposisi-input" placeholder="Sub-tugas 2: ...">
               <button class="btn-secondary text-xs px-3" onclick="removeRow(this)">🗑️</button>
             </div>
             <div class="flex gap-2">
-              <input type="text" class="input-field" placeholder="Sub-tugas 3: ...">
+              <input type="text" class="input-field dekomposisi-input" placeholder="Sub-tugas 3: ...">
               <button class="btn-secondary text-xs px-3" onclick="removeRow(this)">🗑️</button>
             </div>
           </div>
@@ -590,15 +726,15 @@
           <div class="space-y-3">
             <div>
               <label class="text-xs font-bold text-slate-600">Pola Masalah 1</label>
-              <input type="text" class="input-field mt-1" placeholder="Contoh: Desain dikerjakan di menit-menit akhir sehingga banyak typo">
+              <input type="text" id="pola-masalah-1" class="input-field mt-1" placeholder="Contoh: Desain dikerjakan di menit-menit akhir sehingga banyak typo">
               <label class="text-xs font-bold text-slate-600 mt-2 block">Aturan Pencegahan 1</label>
-              <input type="text" class="input-field mt-1" placeholder="Contoh: Tetapkan deadline internal 1 hari sebelum tenggat">
+              <input type="text" id="pola-aturan-1" class="input-field mt-1" placeholder="Contoh: Tetapkan deadline internal 1 hari sebelum tenggat">
             </div>
             <div>
               <label class="text-xs font-bold text-slate-600">Pola Masalah 2</label>
-              <input type="text" class="input-field mt-1" placeholder="Contoh: Hanya 1 orang yang bekerja sementara anggota lain pasif">
+              <input type="text" id="pola-masalah-2" class="input-field mt-1" placeholder="Contoh: Hanya 1 orang yang bekerja sementara anggota lain pasif">
               <label class="text-xs font-bold text-slate-600 mt-2 block">Aturan Pencegahan 2</label>
-              <input type="text" class="input-field mt-1" placeholder="Contoh: Setiap anggota wajib punya tugas dan laporan progres">
+              <input type="text" id="pola-aturan-2" class="input-field mt-1" placeholder="Contoh: Setiap anggota wajib punya tugas dan laporan progres">
             </div>
           </div>
         </div>
@@ -610,14 +746,14 @@
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div>
               <p class="text-xs font-bold text-emerald-700 mb-1">3 Informasi Wajib di Poster:</p>
-              <input type="text" class="input-field mb-2" placeholder="1. Nama & foto produk yang jelas">
-              <input type="text" class="input-field mb-2" placeholder="2. Harga & promo">
-              <input type="text" class="input-field" placeholder="3. Kontak pemesanan/media sosial">
+              <input type="text" id="abstraksi-wajib-1" class="input-field mb-2" placeholder="1. Nama & foto produk yang jelas">
+              <input type="text" id="abstraksi-wajib-2" class="input-field mb-2" placeholder="2. Harga & promo">
+              <input type="text" id="abstraksi-wajib-3" class="input-field" placeholder="3. Kontak pemesanan/media sosial">
             </div>
             <div>
               <p class="text-xs font-bold text-red-600 mb-1">2 Hal Tidak Penting (Diabaikan):</p>
-              <input type="text" class="input-field mb-2" placeholder="1. Memperdebatkan hiasan background kecil sebelum teks utama selesai">
-              <input type="text" class="input-field" placeholder="2. ...">
+              <input type="text" id="abstraksi-abai-1" class="input-field mb-2" placeholder="1. Memperdebatkan hiasan background kecil sebelum teks utama selesai">
+              <input type="text" id="abstraksi-abai-2" class="input-field" placeholder="2. ...">
             </div>
           </div>
         </div>
@@ -629,41 +765,41 @@
           <div class="space-y-2">
             <div class="flex gap-2 items-center">
               <span class="text-xs font-bold text-pink-700 w-24">Hari 1 Pagi</span>
-              <input type="text" class="input-field" placeholder="Langkah...">
-              <input type="text" class="input-field w-28" placeholder="PJ: ...">
+              <input type="text" id="algo-langkah-1" class="input-field" placeholder="Langkah...">
+              <input type="text" id="algo-pj-1" class="input-field w-28" placeholder="PJ: ...">
             </div>
             <div class="flex gap-2 items-center">
               <span class="text-xs font-bold text-pink-700 w-24">Hari 1 Sore</span>
-              <input type="text" class="input-field" placeholder="Langkah...">
-              <input type="text" class="input-field w-28" placeholder="PJ: ...">
+              <input type="text" id="algo-langkah-2" class="input-field" placeholder="Langkah...">
+              <input type="text" id="algo-pj-2" class="input-field w-28" placeholder="PJ: ...">
             </div>
             <div class="flex gap-2 items-center">
               <span class="text-xs font-bold text-pink-700 w-24">Hari 2</span>
-              <input type="text" class="input-field" placeholder="Langkah...">
-              <input type="text" class="input-field w-28" placeholder="PJ: ...">
+              <input type="text" id="algo-langkah-3" class="input-field" placeholder="Langkah...">
+              <input type="text" id="algo-pj-3" class="input-field w-28" placeholder="PJ: ...">
             </div>
             <div class="flex gap-2 items-center">
               <span class="text-xs font-bold text-pink-700 w-24">Hari 3 Pagi</span>
-              <input type="text" class="input-field" placeholder="Langkah...">
-              <input type="text" class="input-field w-28" placeholder="PJ: ...">
+              <input type="text" id="algo-langkah-4" class="input-field" placeholder="Langkah...">
+              <input type="text" id="algo-pj-4" class="input-field w-28" placeholder="PJ: ...">
             </div>
             <div class="flex gap-2 items-center">
               <span class="text-xs font-bold text-pink-700 w-24">Hari 3 Sore</span>
-              <input type="text" class="input-field" placeholder="Langkah...">
-              <input type="text" class="input-field w-28" placeholder="PJ: ...">
+              <input type="text" id="algo-langkah-5" class="input-field" placeholder="Langkah...">
+              <input type="text" id="algo-pj-5" class="input-field w-28" placeholder="PJ: ...">
             </div>
           </div>
         </div>
 
-        <!-- Tombol Ekspor & Kirim -->
-        <div class="flex flex-wrap gap-3 justify-center mb-4">
-          <button class="btn-primary" onclick="eksporPDF()">📥 Ekspor ke PDF</button>
+        <!-- Tombol Ekspor & Kirim (NO PRINT) -->
+        <div class="flex flex-wrap gap-3 justify-center mb-4 no-print">
+          <button class="btn-primary" onclick="cetakLKPD()">📥 Ekspor ke PDF (Rapi)</button>
           <button class="btn-primary" style="background: linear-gradient(135deg, #22c55e, #16a34a);" onclick="kirimKeDrive()">📤 Kirim ke Google Drive</button>
           <button class="btn-secondary" onclick="simpanLokal()">💾 Simpan di Browser</button>
         </div>
-        <p id="lkpd-feedback" class="text-center text-xs font-bold text-slate-600"></p>
+        <p id="lkpd-feedback" class="text-center text-xs font-bold text-slate-600 no-print"></p>
 
-        <div class="flex gap-3 justify-between mt-6">
+        <div class="flex gap-3 justify-between mt-6 no-print">
           <button class="btn-secondary" onclick="goToPage('materi')">← Kembali</button>
           <button class="btn-primary" onclick="goToPage('evaluasi')">Lanjut ke Evaluasi →</button>
         </div>
@@ -680,11 +816,10 @@
         </h2>
         <p class="text-slate-500 mb-4 text-sm">Sintaks 5 PBL — Menganalisis & Mengevaluasi Proses Pemecahan Masalah</p>
 
-        <button class="audio-btn" onclick="bacaTeks('evaluasi-audio')">
+        <button class="audio-btn no-print" onclick="bacaTeks('evaluasi-audio')">
           🔊 Bacakan Kuis & Refleksi
         </button>
 
-        <!-- Kuis -->
         <div class="bg-purple-50 border-2 border-purple-200 rounded-xl p-5 mb-5" id="evaluasi-audio">
           <h3 class="font-bold text-purple-700 mb-3">📝 Kuis Cepat</h3>
           <div class="space-y-3" id="kuis-options">
@@ -720,7 +855,6 @@
           <p id="kuis-feedback" class="mt-3 text-sm font-bold text-slate-600"></p>
         </div>
 
-        <!-- Refleksi -->
         <div class="bg-indigo-50 border-2 border-indigo-200 rounded-xl p-5 mb-5">
           <h3 class="font-bold text-indigo-700 mb-3">🪞 Refleksi Diri</h3>
           <p class="text-sm text-slate-600 mb-3">Pilih emoji yang mewakili perasaanmu setelah belajar:</p>
@@ -732,7 +866,6 @@
           <p id="refleksi-feedback" class="text-sm font-bold text-indigo-600"></p>
         </div>
 
-        <!-- Rangkuman -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-5">
           <div class="bg-sky-50 border-2 border-sky-200 rounded-xl p-4">
             <h3 class="font-bold text-sky-700 mb-1">🧩 Dekomposisi</h3>
@@ -761,9 +894,124 @@
 
   </main>
 
-  <footer class="text-center text-xs text-slate-500 py-6">
+  <footer class="text-center text-xs text-slate-500 py-6 no-print">
     © 2026 — Media Pembelajaran Informatika Kelas VII | SMP Negeri 2 Yogyakarta
   </footer>
+
+  <!-- ============================================================ -->
+  <!-- AREA CETAK PDF KHUSUS LKPD (DISEMBUNYIKAN DI LAYAR)         -->
+  <!-- ============================================================ -->
+  <div id="print-lkpd">
+
+    <div class="print-header">
+      <h1>Lembar Kerja Peserta Didik (LKPD)</h1>
+      <h2>Merancang Sistem Kerja Kelompok Pembuatan Poster Produk</h2>
+      <p>Mata Pelajaran Informatika — Kelas VII SMP — Fase D | Berpikir Komputasional</p>
+    </div>
+
+    <!-- Identitas Kelompok -->
+    <div class="print-block">
+      <div class="print-block-title">A. Identitas Kelompok</div>
+      <div class="print-identitas">
+        <div class="print-row">
+          <span class="print-label">Nama Kelompok:</span>
+          <span class="print-value" id="print-nama-kelompok"></span>
+        </div>
+        <div class="print-row">
+          <span class="print-label">Produk:</span>
+          <span class="print-value" id="print-produk"></span>
+        </div>
+        <div class="print-row full">
+          <span class="print-label">Nama Anggota:</span>
+          <span class="print-value" id="print-anggota"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1. Dekomposisi -->
+    <div class="print-block">
+      <div class="print-block-title">1. Dekomposisi — Pecah Tugas Besar</div>
+      <div id="print-dekomposisi"></div>
+    </div>
+
+    <!-- 2. Pengenalan Pola -->
+    <div class="print-block">
+      <div class="print-block-title">2. Pengenalan Pola — Hambatan & Solusi Berulang</div>
+      <div class="print-row">
+        <span class="print-label">Pola Masalah 1:</span>
+        <span class="print-value" id="print-pola-masalah-1"></span>
+      </div>
+      <div class="print-row">
+        <span class="print-label">Aturan Pencegahan 1:</span>
+        <span class="print-value" id="print-pola-aturan-1"></span>
+      </div>
+      <div class="print-row">
+        <span class="print-label">Pola Masalah 2:</span>
+        <span class="print-value" id="print-pola-masalah-2"></span>
+      </div>
+      <div class="print-row">
+        <span class="print-label">Aturan Pencegahan 2:</span>
+        <span class="print-value" id="print-pola-aturan-2"></span>
+      </div>
+    </div>
+
+    <!-- 3. Abstraksi -->
+    <div class="print-block">
+      <div class="print-block-title">3. Abstraksi — Saring Informasi Penting</div>
+      <div class="print-sub" style="font-weight:700; margin-left:0; margin-bottom:4px;">3 Informasi Wajib di Poster:</div>
+      <div class="print-list-item">
+        <span class="print-num">1.</span>
+        <span class="print-list-text" id="print-abstraksi-wajib-1"></span>
+      </div>
+      <div class="print-list-item">
+        <span class="print-num">2.</span>
+        <span class="print-list-text" id="print-abstraksi-wajib-2"></span>
+      </div>
+      <div class="print-list-item">
+        <span class="print-num">3.</span>
+        <span class="print-list-text" id="print-abstraksi-wajib-3"></span>
+      </div>
+
+      <div class="print-sub" style="font-weight:700; margin-left:0; margin-top:8px; margin-bottom:4px;">2 Hal Tidak Penting (Diabaikan):</div>
+      <div class="print-list-item">
+        <span class="print-num">1.</span>
+        <span class="print-list-text" id="print-abstraksi-abai-1"></span>
+      </div>
+      <div class="print-list-item">
+        <span class="print-num">2.</span>
+        <span class="print-list-text" id="print-abstraksi-abai-2"></span>
+      </div>
+    </div>
+
+    <!-- 4. Algoritma -->
+    <div class="print-block">
+      <div class="print-block-title">4. Algoritma — Urutan Langkah Kerja & Penanggung Jawab</div>
+      <div class="print-row">
+        <span class="print-label">Hari 1 Pagi:</span>
+        <span class="print-value" id="print-algo-1"></span>
+      </div>
+      <div class="print-row">
+        <span class="print-label">Hari 1 Sore:</span>
+        <span class="print-value" id="print-algo-2"></span>
+      </div>
+      <div class="print-row">
+        <span class="print-label">Hari 2:</span>
+        <span class="print-value" id="print-algo-3"></span>
+      </div>
+      <div class="print-row">
+        <span class="print-label">Hari 3 Pagi:</span>
+        <span class="print-value" id="print-algo-4"></span>
+      </div>
+      <div class="print-row">
+        <span class="print-label">Hari 3 Sore:</span>
+        <span class="print-value" id="print-algo-5"></span>
+      </div>
+    </div>
+
+    <div class="print-footer">
+      Dicetak dari Media Pembelajaran Interaktif Berpikir Komputasional — SMP Negeri 2 Yogyakarta
+    </div>
+  </div>
 
   <!-- ============================================================ -->
   <!-- JAVASCRIPT                                                    -->
@@ -802,7 +1050,7 @@
       document.documentElement.style.fontSize = currentFontSize + 'px';
     }
 
-    // 3. AUDIO WEB SPEECH API
+    // 3. AUDIO
     let audioEnabled = false;
 
     function toggleAudioGlobal() {
@@ -1007,7 +1255,7 @@
       const div = document.createElement('div');
       div.className = 'flex gap-2';
       div.innerHTML = `
-        <input type="text" class="input-field" placeholder="Sub-tugas baru: ...">
+        <input type="text" class="input-field dekomposisi-input" placeholder="Sub-tugas baru: ...">
         <button class="btn-secondary text-xs px-3" onclick="removeRow(this)">🗑️</button>
       `;
       container.appendChild(div);
@@ -1017,20 +1265,75 @@
       btn.parentElement.remove();
     }
 
-    // 10. EKSPOR PDF & DRIVE
-    function eksporPDF() {
+    // 10. CETAK LKPD RAPI (SALIN DATA KE AREA CETAK)
+    function cetakLKPD() {
+      // Identitas
+      document.getElementById('print-nama-kelompok').textContent =
+        document.getElementById('nama-kelompok').value || '........................................................';
+      document.getElementById('print-anggota').textContent =
+        document.getElementById('anggota-kelompok').value || '........................................................';
+      document.getElementById('print-produk').textContent =
+        document.getElementById('produk-kelompok').value || '........................................................';
+
+      // Dekomposisi dinamis
+      const printDek = document.getElementById('print-dekomposisi');
+      printDek.innerHTML = '';
+      const inputs = document.querySelectorAll('#lkpd-dekomposisi .dekomposisi-input');
+      inputs.forEach((inp, idx) => {
+        const row = document.createElement('div');
+        row.className = 'print-list-item';
+        row.innerHTML = `
+          <span class="print-num">${idx + 1}.</span>
+          <span class="print-list-text">${inp.value || '........................................................'}</span>
+        `;
+        printDek.appendChild(row);
+      });
+
+      // Pola
+      document.getElementById('print-pola-masalah-1').textContent =
+        document.getElementById('pola-masalah-1').value || '........................................................';
+      document.getElementById('print-pola-aturan-1').textContent =
+        document.getElementById('pola-aturan-1').value || '........................................................';
+      document.getElementById('print-pola-masalah-2').textContent =
+        document.getElementById('pola-masalah-2').value || '........................................................';
+      document.getElementById('print-pola-aturan-2').textContent =
+        document.getElementById('pola-aturan-2').value || '........................................................';
+
+      // Abstraksi
+      document.getElementById('print-abstraksi-wajib-1').textContent =
+        document.getElementById('abstraksi-wajib-1').value || '........................................................';
+      document.getElementById('print-abstraksi-wajib-2').textContent =
+        document.getElementById('abstraksi-wajib-2').value || '........................................................';
+      document.getElementById('print-abstraksi-wajib-3').textContent =
+        document.getElementById('abstraksi-wajib-3').value || '........................................................';
+      document.getElementById('print-abstraksi-abai-1').textContent =
+        document.getElementById('abstraksi-abai-1').value || '........................................................';
+      document.getElementById('print-abstraksi-abai-2').textContent =
+        document.getElementById('abstraksi-abai-2').value || '........................................................';
+
+      // Algoritma
+      for (let i = 1; i <= 5; i++) {
+        const langkah = document.getElementById('algo-langkah-' + i).value || '........................................................';
+        const pj = document.getElementById('algo-pj-' + i).value || '................';
+        document.getElementById('print-algo-' + i).textContent = `${langkah}  (PJ: ${pj})`;
+      }
+
+      // Panggil print
       window.print();
-      document.getElementById('lkpd-feedback').textContent = '📥 Dialog cetak terbuka. Pilih "Save as PDF" untuk menyimpan!';
-      document.getElementById('lkpd-feedback').className = 'text-center text-xs font-bold text-green-600';
+
+      document.getElementById('lkpd-feedback').textContent = '📥 Dialog cetak terbuka. Pilih "Save as PDF" — hasil sudah rapi dan tidak terpotong!';
+      document.getElementById('lkpd-feedback').className = 'text-center text-xs font-bold text-green-600 no-print';
     }
 
+    // 11. KIRIM KE GOOGLE DRIVE
     function kirimKeDrive() {
       const driveLink = 'https://drive.google.com/drive/folders/1d7UA53jYfQBkVxt35BVkhUd3Mik60IxJ?usp=drive_link';
       window.open(driveLink, '_blank');
       document.getElementById('lkpd-feedback').textContent = '📤 Google Drive terbuka di tab baru. Unggah file PDF hasil ekspor ke folder tersebut!';
-      document.getElementById('lkpd-feedback').className = 'text-center text-xs font-bold text-green-600';
+      document.getElementById('lkpd-feedback').className = 'text-center text-xs font-bold text-green-600 no-print';
     }
 
+    // 12. SIMPAN LOKAL
     function simpanLokal() {
       const data = {
         namaKelompok: document.getElementById('nama-kelompok').value,
@@ -1039,7 +1342,7 @@
       };
       localStorage.setItem('lkpd-bk', JSON.stringify(data));
       document.getElementById('lkpd-feedback').textContent = '💾 Data tersimpan di browser!';
-      document.getElementById('lkpd-feedback').className = 'text-center text-xs font-bold text-green-600';
+      document.getElementById('lkpd-feedback').className = 'text-center text-xs font-bold text-green-600 no-print';
     }
 
     window.addEventListener('load', () => {
@@ -1052,7 +1355,7 @@
       }
     });
 
-    // 11. KUIS
+    // 13. KUIS
     document.getElementById('kuis-check').addEventListener('click', () => {
       let correct = 0, total = 0;
       document.querySelectorAll('#kuis-options .option-card').forEach(opt => {
@@ -1083,7 +1386,7 @@
       });
     });
 
-    // 12. REFLEKSI
+    // 14. REFLEKSI
     document.querySelectorAll('#refleksi-emoji .emoji-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('#refleksi-emoji .emoji-btn').forEach(b => b.classList.remove('bg-indigo-200', 'scale-110'));
