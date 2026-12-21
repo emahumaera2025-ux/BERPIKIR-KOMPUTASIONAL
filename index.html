@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Petualangan Berpikir Komputasional — Kelas VII</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+  <style>
+    :root { font-size: 16px; }
+    * { scroll-behavior: smooth; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #e0f2fe 0%, #f3e8ff 50%, #fce7f3 100%);
+      min-height: 100vh;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+      font-size: 1rem;
+      overflow-wrap: break-word;
+    }
+
+    /* HEADER & NAVIGASI */
+    .header-sticky {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+    .nav-btn {
+      padding: 0.45rem 0.9rem; border-radius: 999px;
+      font-weight: 600; font-size: 0.85rem;
+      transition: all 0.25s ease; cursor: pointer;
+      border: 2px solid transparent; background: #f1f5f9; color: #475569;
+      white-space: nowrap;
+    }
+    .nav-btn:hover { background: #e0f2fe; color: #0284c7; }
+    .nav-btn.active {
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      color: white; border-color: #38bdf8;
+      box-shadow: 0 4px 12px rgba(56,189,248,0.35);
+    }
+
+    /* HALAMAN */
+    .page { display: none; }
+    .page.active { display: block; animation: fadeInUp 0.5s ease both; }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* KARTU FLIP */
+    .flip-card { perspective: 1000px; height: 14rem; cursor: pointer; }
+    .flip-card-inner {
+      position: relative; width: 100%; height: 100%;
+      transition: transform 0.6s; transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+    .flip-card-front, .flip-card-back {
+      position: absolute; width: 100%; height: 100%;
+      backface-visibility: hidden; border-radius: 1rem;
+      padding: 1.25rem; display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      text-align: center; box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+    .flip-card-back { transform: rotateY(180deg); overflow-y: auto; }
+
+    /* TAB PILAR */
+    .tab-pilar {
+      padding: 0.6rem 1.1rem; border-radius: 999px;
+      font-weight: 700; font-size: 0.9rem; cursor: pointer;
+      border: 2px solid #e2e8f0; background: white; color: #475569;
+      transition: all 0.2s ease; white-space: nowrap;
+    }
+    .tab-pilar.active { background: #38bdf8; color: white; border-color: #38bdf8; }
+    .pilar-content { display: none; }
+    .pilar-content.active { display: block; animation: fadeInUp 0.4s ease both; }
+
+    /* OPSI & INPUT */
+    .option-card {
+      border: 2px solid #e2e8f0; border-radius: 0.75rem;
+      padding: 0.85rem 1rem; cursor: pointer;
+      transition: all 0.2s ease; background: white;
+      font-size: 0.95rem; line-height: 1.5;
+    }
+    .option-card:hover { border-color: #38bdf8; background: #f0f9ff; }
+    .option-card.correct { border-color: #22c55e; background: #dcfce7; }
+    .option-card.wrong { border-color: #ef4444; background: #fee2e2; }
+
+    .input-field {
+      width: 100%; padding: 0.65rem 0.85rem;
+      border: 2px solid #e2e8f0; border-radius: 0.6rem;
+      font-size: 0.95rem; transition: border 0.2s;
+      background: white; line-height: 1.5;
+    }
+    .input-field:focus { outline: none; border-color: #38bdf8; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      color: white; font-weight: 700; padding: 0.65rem 1.5rem;
+      border-radius: 999px; transition: all 0.25s ease;
+      cursor: pointer; border: none; font-size: 0.95rem;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(56,189,248,0.4); }
+    .btn-secondary {
+      background: #f1f5f9; color: #475569; font-weight: 700;
+      padding: 0.65rem 1.5rem; border-radius: 999px;
+      transition: all 0.25s ease; cursor: pointer; border: none; font-size: 0.95rem;
+    }
+    .btn-secondary:hover { background: #e2e8f0; }
+
+    /* TOOLBAR AKSESIBILITAS */
+    .toolbar { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; justify-content: center; }
+    .tool-btn {
+      padding: 0.35rem 0.75rem; border-radius: 999px;
+      font-weight: 700; font-size: 0.8rem; cursor: pointer;
+      border: 2px solid #cbd5e1; background: white; color: #475569;
+      transition: all 0.2s ease; white-space: nowrap;
+    }
+    .tool-btn:hover { background: #e0f2fe; border-color: #38bdf8; color: #0284c7; }
+    .tool-btn.active { background: #38bdf8; color: white; border-color: #38bdf8; }
+
+    /* AUDIO BUTTON */
+    .audio-btn {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.45rem 1rem; border-radius: 999px;
+      font-weight: 700; font-size: 0.85rem; cursor: pointer;
+      border: 2px solid #a78bfa; background: #f5f3ff; color: #6d28d9;
+      transition: all 0.2s ease; margin-bottom: 1rem;
+    }
+    .audio-btn:hover { background: #ede9fe; }
+    .audio-btn.playing { background: #6d28d9; color: white; border-color: #6d28d9; }
+
+    /* PERBANDINGAN POSTER */
+    .poster-compare {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1rem; margin-bottom: 1.5rem;
+    }
+    @media (max-width: 640px) { .poster-compare { grid-template-columns: 1fr; } }
+    .poster-label {
+      display: inline-block; padding: 0.35rem 1rem;
+      border-radius: 999px; font-weight: 800; font-size: 0.85rem;
+      color: white; margin-bottom: 0.5rem;
+    }
+    .poster-label.bad { background: #dc2626; }
+    .poster-label.good { background: #16a34a; }
+
+    /* LIST TUJUAN PEMBELAJARAN RAPI */
+    .tp-list { list-style: none; padding-left: 0; margin: 0; }
+    .tp-list li {
+      display: flex; align-items: flex-start; gap: 0.6rem;
+      margin-bottom: 0.75rem; font-size: 0.95rem; line-height: 1.6;
+      color: #334155;
+    }
+    .tp-list li:last-child { margin-bottom: 0; }
+    .tp-icon { flex-shrink: 0; font-size: 1.1rem; line-height: 1.4; }
+    .tp-text { flex: 1; text-align: left; }
+
+    @media (max-width: 768px) {
+      .flip-card { height: 16rem; }
+      .nav-btn { font-size: 0.75rem; padding: 0.4rem 0.7rem; }
+      .tab-pilar { font-size: 0.8rem; padding: 0.5rem 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================ -->
+  <!-- HEADER: JUDUL + TOOLBAR + NAVIGASI                           -->
+  <!-- ============================================================ -->
+  <header class="header-sticky">
+    <div class="max-w-5xl mx-auto px-4 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <h1 class="text-base md:text-lg font-extrabold bg-gradient-to-r from-sky-500 via-indigo-500 to-pink-500 bg-clip-text text-transparent">
+          🚀 Petualangan Berpikir Komputasional
+        </h1>
+        <div class="toolbar">
+          <button class="tool-btn" onclick="ubahUkuran(-1)" title="Perkecil teks">A−</button>
+          <button class="tool-btn" onclick="ubahUkuran(0)" title="Reset ukuran teks">A</button>
+          <button class="tool-btn" onclick="ubahUkuran(1)" title="Perbesar teks">A+</button>
+          <button class="tool-btn" id="audio-global-btn" onclick="toggleAudioGlobal()" title="Aktif/nonaktifkan audio">
+            🔊 Audio: OFF
+          </button>
+        </div>
+      </div>
+
+      <nav class="flex flex-wrap gap-2 justify-center">
+        <button class="nav-btn active" data-page="beranda">1. Beranda</button>
+        <button class="nav-btn" data-page="kasus">2. Orientasi Masalah</button>
+        <button class="nav-btn" data-page="materi">3. Eksplorasi Materi</button>
+        <button class="nav-btn" data-page="lkpd">4. Ruang Kerja LKPD</button>
+        <button class="nav-btn" data-page="evaluasi">5. Evaluasi Akhir</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-6">
+
+    <!-- ========================================================== -->
+    <!-- HALAMAN 1: BERANDA (TARGET TEKS SUDAH RAPI)                -->
+    <!-- ========================================================== -->
+    <section id="page-beranda" class="page active">
+      <div class="bg-white/80 backdrop-blur rounded-2xl shadow-lg p-6 md:p-10 text-center">
+        <div class="text-6xl mb-4">🚀🧠💡</div>
+        <h2 class="text-3xl md:text-4xl font-extrabold bg-gradient-to-r from-sky-500 via-indigo-500 to-pink-500 bg-clip-text text-transparent mb-2">
+          Berpikir Komputasional
+        </h2>
+        <p class="text-slate-600 mb-6 text-base">
+          Mata Pelajaran Informatika — Kelas VII SMP — Fase D
+        </p>
+
+        <!-- TUJUAN PEMBELAJARAN RAPI (SATU BARIS UTUH) -->
+        <div class="bg-sky-50 border-2 border-sky-200 rounded-xl p-5 md:p-6 mb-6 text-left">
+          <h3 class="font-bold text-sky-700 mb-4 text-lg flex items-center gap-2">
+            <span>🎯</span> Tujuan Pembelajaran
+          </h3>
+          <ul class="tp-list">
+            <li>
+              <span class="tp-icon">✅</span>
+              <span class="tp-text">
+                Murid mampu <strong>menjelaskan empat fondasi berpikir komputasional</strong> melalui tanya jawab tentang permasalahan sehari-hari dengan tepat.
+              </span>
+            </li>
+            <li>
+              <span class="tp-icon">✅</span>
+              <span class="tp-text">
+                Murid mampu <strong>menerapkan empat fondasi berpikir komputasional</strong> melalui diskusi kelompok dalam pemecahan masalah secara logis dan berurutan.
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+          <div class="bg-sky-100 rounded-xl p-3 text-center">
+            <div class="text-3xl mb-1">🧩</div>
+            <p class="text-xs font-bold text-sky-700">Dekomposisi</p>
+          </div>
+          <div class="bg-amber-100 rounded-xl p-3 text-center">
+            <div class="text-3xl mb-1">🔍</div>
+            <p class="text-xs font-bold text-amber-700">Pengenalan Pola</p>
+          </div>
+          <div class="bg-emerald-100 rounded-xl p-3 text-center">
+            <div class="text-3xl mb-1">🎯</div>
+            <p class="text-xs font-bold text-emerald-700">Abstraksi</p>
+          </div>
+          <div class="bg-pink-100 rounded-xl p-3 text-center">
+            <div class="text-3xl mb-1">📋</div>
+            <p class="text-xs font-bold text-pink-700">Algoritma</p>
+          </div>
+        </div>
+
+        <button class="btn-primary" onclick="goToPage('kasus')">
+          🚀 Mulai Petualangan →
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- HALAMAN 2: ORIENTASI MASALAH (SINTAKS 1 PBL)               -->
+    <!-- ========================================================== -->
+    <section id="page-kasus" class="page">
+      <div class="bg-white/80 backdrop-blur rounded-2xl shadow-lg p-6 md:p-8">
+        <h2 class="text-2xl md:text-3xl font-extrabold text-orange-600 mb-2">
+          📖 Orientasi Masalah
+        </h2>
+        <p class="text-slate-500 mb-4 text-sm">Sintaks 1 PBL — Memahami Konteks Masalah</p>
+
+        <button class="audio-btn" onclick="bacaTeks('kasus-audio')">
+          🔊 Bacakan Studi Kasus
+        </button>
+
+        <!-- GAMBAR PERBANDINGAN POSTER -->
+        <div class="poster-compare">
+          <div>
+            <span class="poster-label bad">❌ Poster Berantakan</span>
+            <img
+              src="poster-berantakan.jpg"
+              alt="Poster berantakan dengan teks bertumpuk, kotak silang, dan coretan"
+              class="rounded-xl shadow-md w-full border-2 border-red-200"
+              onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22500%22><rect width=%22400%22 height=%22500%22 fill=%22%23fee2e2%22/><text x=%2250%25%22 y=%2245%25%22 text-anchor=%22middle%22 font-size=%2224%22 fill=%22%23dc2626%22 font-family=%22sans-serif%22>Poster Berantakan</text><text x=%2250%25%22 y=%2255%25%22 text-anchor=%22middle%22 font-size=%2216%22 fill=%22%23991b1b%22 font-family=%22sans-serif%22>Teks bertumpuk, ada kotak silang, info tidak lengkap</text></svg>'">
+          </div>
+          <div>
+            <span class="poster-label good">✅ Poster Rapi & Siap Tayang</span>
+            <img
+              src="poster-rapi.jpg"
+              alt="Poster rapi Es Kopi Susu Aren dengan harga, promo, dan kontak jelas"
+              class="rounded-xl shadow-md w-full border-2 border-green-200"
+              onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22500%22><rect width=%22400%22 height=%22500%22 fill=%22%23dcfce7%22/><text x=%2250%25%22 y=%2245%25%22 text-anchor=%22middle%22 font-size=%2224%22 fill=%22%2316a34a%22 font-family=%22sans-serif%22>Poster Rapi</text><text x=%2250%25%22 y=%2255%25%22 text-anchor=%22middle%22 font-size=%2216%22 fill=%22%23166534%22 font-family=%22sans-serif%22>Font serasi, harga & kontak lengkap</text></svg>'">
+          </div>
+        </div>
+
+        <!-- Studi Kasus -->
+        <div class="bg-orange-50 border-2 border-orange-300 rounded-xl p-5 mb-6" id="kasus-audio">
+          <h3 class="font-bold text-orange-700 text-lg mb-2">📌 "Poster Promosi yang Gagal Tayang Tepat Waktu"</h3>
+          <p class="text-sm text-slate-700 leading-relaxed mb-3">
+            Sebuah kelompok beranggotakan <strong>4 orang</strong> mendapat tugas membuat <strong>Poster Digital Penjualan Produk</strong>
+            (misalnya minuman kekinian atau kerajinan lokal) dengan <strong>tenggat waktu 3 hari</strong>.
+          </p>
+          <p class="text-sm text-slate-700 leading-relaxed mb-3">
+            Namun saat hari pengumpulan tiba, poster mereka <strong>berantakan</strong>:
+          </p>
+          <ul class="list-disc list-inside text-sm text-slate-700 space-y-1 mb-3 ml-2">
+            <li>Warna dan font tidak nyambung karena dikerjakan terpisah tanpa kesepakatan.</li>
+            <li>Informasi harga dan kontak pemesanan tertinggal.</li>
+            <li>Foto produk masih buram karena belum ada yang memotret ulang.</li>
+            <li>Mereka panik mengedit seadanya 10 menit sebelum dikumpulkan.</li>
+          </ul>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            Akibatnya, poster terlihat <strong>tidak menarik</strong> dan <strong>tidak layak untuk promosi</strong>.
+          </p>
+        </div>
+
+        <!-- Pertanyaan Pemantik -->
+        <h3 class="font-bold text-slate-700 mb-3">🤔 Pertanyaan Pemantik — Klik Kartu untuk Membaca!</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-card-front bg-gradient-to-br from-orange-400 to-red-500 text-white">
+                <span class="text-4xl mb-2">❓</span>
+                <p class="font-bold text-sm">Pertanyaan 1</p>
+                <p class="text-xs mt-1 opacity-90">Klik untuk melihat pertanyaan 🔄</p>
+              </div>
+              <div class="flip-card-back bg-orange-50 text-slate-700 border-2 border-orange-300">
+                <p class="text-sm leading-relaxed">
+                  "Menurut kalian, mengapa kerja kelompok membuat poster yang terlihat sederhana ini bisa berakhir kacau dan terburu-buru?"
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-card-front bg-gradient-to-br from-red-400 to-pink-500 text-white">
+                <span class="text-4xl mb-2">❓</span>
+                <p class="font-bold text-sm">Pertanyaan 2</p>
+                <p class="text-xs mt-1 opacity-90">Klik untuk melihat pertanyaan 🔄</p>
+              </div>
+              <div class="flip-card-back bg-red-50 text-slate-700 border-2 border-red-300">
+                <p class="text-sm leading-relaxed">
+                  "Bagaimana cara merancang sistem pembagian tugas dan alur kerja kelompok agar pembuatan poster penjualan produk selesai tepat waktu, informatif, dan menarik?"
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex gap-3 justify-between">
+          <button class="btn-secondary" onclick="goToPage('beranda')">← Kembali</button>
+          <button class="btn-primary" onclick="goToPage('materi')">Lanjut ke Materi →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- HALAMAN 3: EKSPLORASI MATERI                               -->
+    <!-- ========================================================== -->
+    <section id="page-materi" class="page">
+      <div class="bg-white/80 backdrop-blur rounded-2xl shadow-lg p-6 md:p-8">
+        <h2 class="text-2xl md:text-3xl font-extrabold text-sky-600 mb-2">
+          📚 Eksplorasi Materi — 4 Pilar Berpikir Komputasional
+        </h2>
+        <p class="text-slate-500 mb-4 text-sm">Sintaks 3 PBL — Membimbing Penyelidikan</p>
+
+        <button class="audio-btn" onclick="bacaTeks('materi-audio')">
+          🔊 Bacakan Materi
+        </button>
+
+        <div class="flex flex-wrap gap-2 mb-5">
+          <button class="tab-pilar active" data-pilar="dekomposisi">🧩 Dekomposisi</button>
+          <button class="tab-pilar" data-pilar="pola">🔍 Pengenalan Pola</button>
+          <button class="tab-pilar" data-pilar="abstraksi">🎯 Abstraksi</button>
+          <button class="tab-pilar" data-pilar="algoritma">📋 Algoritma</button>
+        </div>
+
+        <!-- Dekomposisi -->
+        <div id="pilar-dekomposisi" class="pilar-content active">
+          <div class="bg-sky-50 border-2 border-sky-200 rounded-xl p-5 mb-4" id="materi-audio">
+            <h3 class="font-bold text-sky-700 text-lg mb-2">🧩 Dekomposisi — Pecah Masalah Besar Jadi Kecil</h3>
+            <p class="text-sm text-slate-700 leading-relaxed mb-3">
+              <strong>Dekomposisi</strong> adalah memecah masalah yang besar dan rumit menjadi bagian-bagian yang lebih kecil dan mudah dikerjakan.
+            </p>
+            <p class="text-sm text-slate-700 leading-relaxed mb-3">
+              <strong>Contoh sehari-hari:</strong> Membereskan kamar yang berantakan. Kalau dipikir sekaligus, pasti malas! Tapi kalau dipecah: (1) rapikan tempat tidur, (2) susun buku, (3) masukkan baju kotor, (4) sapu lantai — jadi mudah!
+            </p>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              <strong>Dalam masalah poster:</strong> Proyek "Membuat Poster Penjualan Produk" bisa dipecah menjadi: menentukan konsep, menyiapkan foto produk, menulis copywriting, mendesain tata letak, dan mereview akhir.
+            </p>
+          </div>
+          <div class="bg-white border-2 border-sky-300 rounded-xl p-4">
+            <p class="text-sm font-bold text-sky-700 mb-2">🎮 Mini-Simulasi: Seret tugas ke kotak yang sesuai!</p>
+            <div id="dekomposisi-items" class="flex flex-wrap gap-2 mb-3">
+              <div class="drag-item bg-sky-100 border-2 border-sky-400 rounded-lg px-3 py-2 text-xs font-semibold text-sky-800 cursor-grab" draggable="true" data-answer="riset">📝 Menentukan konsep/tema</div>
+              <div class="drag-item bg-amber-100 border-2 border-amber-400 rounded-lg px-3 py-2 text-xs font-semibold text-amber-800 cursor-grab" draggable="true" data-answer="foto">📸 Menyiapkan foto produk</div>
+              <div class="drag-item bg-emerald-100 border-2 border-emerald-400 rounded-lg px-3 py-2 text-xs font-semibold text-emerald-800 cursor-grab" draggable="true" data-answer="teks">✍️ Menulis kalimat promosi</div>
+              <div class="drag-item bg-pink-100 border-2 border-pink-400 rounded-lg px-3 py-2 text-xs font-semibold text-pink-800 cursor-grab" draggable="true" data-answer="desain">🎨 Mendesain tata letak</div>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+              <div class="drop-zone border-2 border-dashed border-slate-300 rounded-lg p-2 text-center text-xs text-slate-500 min-h-[50px] flex items-center justify-center" data-zone="riset">📖 Konsep</div>
+              <div class="drop-zone border-2 border-dashed border-slate-300 rounded-lg p-2 text-center text-xs text-slate-500 min-h-[50px] flex items-center justify-center" data-zone="foto">📸 Foto</div>
+              <div class="drop-zone border-2 border-dashed border-slate-300 rounded-lg p-2 text-center text-xs text-slate-500 min-h-[50px] flex items-center justify-center" data-zone="teks">✍️ Teks</div>
+              <div class="drop-zone border-2 border-dashed border-slate-300 rounded-lg p-2 text-center text-xs text-slate-500 min-h-[50px] flex items-center justify-center" data-zone="desain">🎨 Desain</div>
+            </div>
+            <p id="dekomposisi-feedback" class="mt-2 text-xs font-bold text-slate-600"></p>
+          </div>
+        </div>
+
+        <!-- Pola -->
+        <div id="pilar-pola" class="pilar-content">
+          <div class="bg-amber-50 border-2 border-amber-200 rounded-xl p-5 mb-4">
+            <h3 class="font-bold text-amber-700 text-lg mb-2">🔍 Pengenalan Pola — Cari yang Mirip</h3>
+            <p class="text-sm text-slate-700 leading-relaxed mb-3">
+              <strong>Pengenalan pola</strong> adalah kemampuan melihat kesamaan atau keteraturan dalam suatu masalah, lalu menggunakan pengalaman sebelumnya untuk menyelesaikan masalah baru yang mirip.
+            </p>
+            <p class="text-sm text-slate-700 leading-relaxed mb-3">
+              <strong>Contoh sehari-hari:</strong> Kamu pernah belajar naik sepeda. Sekarang belajar naik sepeda motor. Walaupun berbeda, kamu sudah tahu cara menjaga keseimbangan — karena polanya mirip!
+            </p>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              <strong>Dalam masalah poster:</strong> Kelompok bisa melihat pola bahwa tugas desain yang berhasil biasanya punya <strong>kesepakatan warna dan font di awal</strong>. Pola ini mencegah poster berantakan.
+            </p>
+          </div>
+          <div class="bg-white border-2 border-amber-300 rounded-xl p-4">
+            <p class="text-sm font-bold text-amber-700 mb-2">🎮 Mini-Simulasi: Klik situasi yang memiliki pola sama dengan masalah poster!</p>
+            <div class="space-y-2" id="pola-options">
+              <div class="option-card text-xs" data-correct="false">Situasi A: Poster gagal karena tidak ada kesepakatan warna dan font di awal.</div>
+              <div class="option-card text-xs" data-correct="true">Situasi B: Poster berhasil karena warna, font, dan pembagian tugas disepakati di awal.</div>
+              <div class="option-card text-xs" data-correct="false">Situasi C: Poster berhasil karena kebetulan semua anggota pintar desain.</div>
+            </div>
+            <p id="pola-feedback" class="mt-2 text-xs font-bold text-slate-600"></p>
+          </div>
+        </div>
+
+        <!-- Abstraksi -->
+        <div id="pilar-abstraksi" class="pilar-content">
+          <div class="bg-emerald-50 border-2 border-emerald-200 rounded-xl p-5 mb-4">
+            <h3 class="font-bold text-emerald-700 text-lg mb-2">🎯 Abstraksi — Fokus pada yang Penting</h3>
+            <p class="text-sm text-slate-700 leading-relaxed mb-3">
+              <strong>Abstraksi</strong> adalah memusatkan perhatian pada hal-hal yang penting saja dan mengabaikan detail yang tidak perlu.
+            </p>
+            <p class="text-sm text-slate-700 leading-relaxed mb-3">
+              <strong>Contoh sehari-hari:</strong> Membaca peta. Kamu tidak perlu memperhatikan warna cat rumah atau jenis pohon. Fokus pada: jalan yang dilalui, belokan, dan tujuan.
+            </p>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              <strong>Dalam masalah poster:</strong> Informasi wajib di poster: nama & foto produk, harga & promo, kontak pemesanan. Hal yang diabaikan saat diskusi awal: memperdebatkan hiasan background kecil sebelum teks utama selesai.
+            </p>
+          </div>
+          <div class="bg-white border-2 border-emerald-300 rounded-xl p-4">
+            <p class="text-sm font-bold text-emerald-700 mb-2">🎮 Mini-Simulasi: Centang informasi yang PENTING untuk poster!</p>
+            <div class="space-y-2" id="abstraksi-options">
+              <div class="option-card flex items-center gap-2 text-xs" data-correct="true"><input type="checkbox" class="w-4 h-4 accent-emerald-500"> Nama & foto produk yang jelas</div>
+              <div class="option-card flex items-center gap-2 text-xs" data-correct="true"><input type="checkbox" class="w-4 h-4 accent-emerald-500"> Harga & promo</div>
+              <div class="option-card flex items-center gap-2 text-xs" data-correct="true"><input type="checkbox" class="w-4 h-4 accent-emerald-500"> Kontak pemesanan/media sosial</div>
+              <div class="option-card flex items-center gap-2 text-xs" data-correct="false"><input type="checkbox" class="w-4 h-4 accent-emerald-500"> Warna background yang paling keren</div>
+              <div class="option-card flex items-center gap-2 text-xs" data-correct="false"><input type="checkbox" class="w-4 h-4 accent-emerald-500"> Jumlah followers media sosial</div>
+            </div>
+            <button id="abstraksi-check" class="mt-2 bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-4 py-1.5 rounded-full text-xs transition">✅ Periksa</button>
+            <p id="abstraksi-feedback" class="mt-2 text-xs font-bold text-slate-600"></p>
+          </div>
+        </div>
+
+        <!-- Algoritma -->
+        <div id="pilar-algoritma" class="pilar-content">
+          <div class="bg-pink-50 border-2 border-pink-200 rounded-xl p-5 mb-4">
+            <h3 class="font-bold text-pink-700 text-lg mb-2">📋 Algoritma — Langkah Urut yang Jelas</h3>
+            <p class="text-sm text-slate-700 leading-relaxed mb-3">
+              <strong>Algoritma</strong> adalah urutan langkah-langkah yang jelas dan teratur untuk mencapai tujuan.
+            </p>
+            <p class="text-sm text-slate-700 leading-relaxed mb-3">
+              <strong>Contoh sehari-hari:</strong> Resep mi instan. Langkahnya: didihkan air → masukkan mi → tunggu 3 menit → tiriskan → campur bumbu → aduk → siap disajikan. Urutan itu penting!
+            </p>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              <strong>Dalam masalah poster:</strong> Susun langkah dari Hari 1 sampai Hari 3 dengan pembagian PJ yang jelas agar tidak ada yang saling menunggu.
+            </p>
+          </div>
+          <div class="bg-white border-2 border-pink-300 rounded-xl p-4">
+            <p class="text-sm font-bold text-pink-700 mb-2">🎮 Mini-Simulasi: Seret langkah untuk mengurutkan dari Hari 1 sampai Hari 3!</p>
+            <div id="algoritma-list" class="space-y-2">
+              <div class="step-item bg-pink-50 border-2 border-pink-300 rounded-lg px-3 py-2 text-xs font-semibold text-pink-800 cursor-grab" draggable="true" data-order="3">Hari 2: Mendesain tata letak poster</div>
+              <div class="step-item bg-pink-50 border-2 border-pink-300 rounded-lg px-3 py-2 text-xs font-semibold text-pink-800 cursor-grab" draggable="true" data-order="1">Hari 1 Pagi: Menentukan konsep & kesepakatan warna/font</div>
+              <div class="step-item bg-pink-50 border-2 border-pink-300 rounded-lg px-3 py-2 text-xs font-semibold text-pink-800 cursor-grab" draggable="true" data-order="4">Hari 3 Pagi: Review & perbaikan akhir</div>
+              <div class="step-item bg-pink-50 border-2 border-pink-300 rounded-lg px-3 py-2 text-xs font-semibold text-pink-800 cursor-grab" draggable="true" data-order="2">Hari 1 Sore: Menyiapkan foto produk & copywriting</div>
+              <div class="step-item bg-pink-50 border-2 border-pink-300 rounded-lg px-3 py-2 text-xs font-semibold text-pink-800 cursor-grab" draggable="true" data-order="5">Hari 3 Sore: Publikasi poster</div>
+            </div>
+            <button id="algoritma-check" class="mt-2 bg-pink-500 hover:bg-pink-600 text-white font-bold px-4 py-1.5 rounded-full text-xs transition">✅ Periksa Urutan</button>
+            <p id="algoritma-feedback" class="mt-2 text-xs font-bold text-slate-600"></p>
+          </div>
+        </div>
+
+        <div class="flex gap-3 justify-between mt-6">
+          <button class="btn-secondary" onclick="goToPage('kasus')">← Kembali</button>
+          <button class="btn-primary" onclick="goToPage('lkpd')">Lanjut ke LKPD →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- HALAMAN 4: RUANG KERJA LKPD (DENGAN MASALAH + GAMBAR)      -->
+    <!-- ========================================================== -->
+    <section id="page-lkpd" class="page">
+      <div class="bg-white/80 backdrop-blur rounded-2xl shadow-lg p-6 md:p-8">
+        <h2 class="text-2xl md:text-3xl font-extrabold text-indigo-600 mb-2">
+          🛠️ Ruang Kerja Kelompok — LKPD Digital
+        </h2>
+        <p class="text-slate-500 mb-4 text-sm">Sintaks 3 & 4 PBL — Mengorganisasi & Mengembangkan Hasil</p>
+
+        <button class="audio-btn" onclick="bacaTeks('lkpd-masalah-audio')">
+          🔊 Bacakan Pengingat Masalah & Panduan LKPD
+        </button>
+
+        <!-- ====================================================== -->
+        <!-- RINGKASAN MASALAH & GAMBAR DI RUANG KERJA LKPD         -->
+        <!-- ====================================================== -->
+        <div class="bg-orange-50 border-2 border-orange-300 rounded-xl p-5 mb-5" id="lkpd-masalah-audio">
+          <h3 class="font-bold text-orange-700 text-lg mb-2">📌 Pengingat Masalah: "Poster Promosi yang Gagal Tayang Tepat Waktu"</h3>
+          <p class="text-sm text-slate-700 leading-relaxed mb-3">
+            Kelompok <strong>4 orang</strong> ditugaskan membuat <strong>Poster Digital Penjualan Produk</strong> dengan tenggat <strong>3 hari</strong>.
+            Namun poster akhir mereka berantakan: warna & font tidak nyambung, harga & kontak tertinggal, foto buram, dan diedit panik 10 menit sebelum dikumpulkan.
+          </p>
+
+          <!-- Gambar Perbandingan Poster di Ruang Kerja LKPD -->
+          <div class="poster-compare mb-3">
+            <div>
+              <span class="poster-label bad">❌ Poster Berantakan</span>
+              <img
+                src="poster-berantakan.jpg"
+                alt="Poster berantakan dengan kotak silang dan teks bertumpuk"
+                class="rounded-xl shadow-md w-full border-2 border-red-200"
+                onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22500%22><rect width=%22400%22 height=%22500%22 fill=%22%23fee2e2%22/><text x=%2250%25%22 y=%2245%25%22 text-anchor=%22middle%22 font-size=%2224%22 fill=%22%23dc2626%22 font-family=%22sans-serif%22>Poster Berantakan</text><text x=%2250%25%22 y=%2255%25%22 text-anchor=%22middle%22 font-size=%2216%22 fill=%22%23991b1b%22 font-family=%22sans-serif%22>Teks bertumpuk, ada kotak silang, info tidak lengkap</text></svg>'">
+            </div>
+            <div>
+              <span class="poster-label good">✅ Poster Rapi & Siap Tayang</span>
+              <img
+                src="poster-rapi.jpg"
+                alt="Poster rapi Es Kopi Susu Aren dengan harga, promo, dan kontak jelas"
+                class="rounded-xl shadow-md w-full border-2 border-green-200"
+                onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22500%22><rect width=%22400%22 height=%22500%22 fill=%22%23dcfce7%22/><text x=%2250%25%22 y=%2245%25%22 text-anchor=%22middle%22 font-size=%2224%22 fill=%22%2316a34a%22 font-family=%22sans-serif%22>Poster Rapi</text><text x=%2250%25%22 y=%2255%25%22 text-anchor=%22middle%22 font-size=%2216%22 fill=%22%23166534%22 font-family=%22sans-serif%22>Font serasi, harga & kontak lengkap</text></svg>'">
+            </div>
+          </div>
+
+          <p class="text-sm text-slate-700 leading-relaxed">
+            🎯 <strong>Tugas kelompokmu:</strong> Rancang sistem kerja kelompok menggunakan <strong>4 Pilar Berpikir Komputasional</strong>
+            agar hasil poster seperti gambar kanan (rapi, lengkap, tepat waktu)!
+          </p>
+        </div>
+
+        <!-- Identitas Kelompok -->
+        <div class="bg-indigo-50 border-2 border-indigo-200 rounded-xl p-5 mb-5">
+          <h3 class="font-bold text-indigo-700 mb-3">👥 Identitas Kelompok</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div>
+              <label class="text-xs font-bold text-slate-600">Nama Kelompok</label>
+              <input type="text" id="nama-kelompok" class="input-field mt-1" placeholder="Contoh: Kelompok 3">
+            </div>
+            <div>
+              <label class="text-xs font-bold text-slate-600">Nama Anggota (pisahkan dengan koma)</label>
+              <input type="text" id="anggota-kelompok" class="input-field mt-1" placeholder="Andi, Budi, Siti, Rina">
+            </div>
+            <div class="md:col-span-2">
+              <label class="text-xs font-bold text-slate-600">Produk yang Akan Dipromosikan</label>
+              <input type="text" id="produk-kelompok" class="input-field mt-1" placeholder="Contoh: Es Kopi Susu Aren">
+            </div>
+          </div>
+        </div>
+
+        <!-- Bagian 1: Dekomposisi -->
+        <div class="bg-sky-50 border-2 border-sky-200 rounded-xl p-5 mb-5">
+          <h3 class="font-bold text-sky-700 mb-2">1️⃣ Dekomposisi — Pecah Tugas Besar</h3>
+          <p class="text-xs text-slate-600 mb-3">Pecahlah proyek "Membuat Poster Penjualan Produk" menjadi sub-tugas kecil yang spesifik!</p>
+          <div id="lkpd-dekomposisi" class="space-y-2">
+            <div class="flex gap-2">
+              <input type="text" class="input-field" placeholder="Sub-tugas 1: ...">
+              <button class="btn-secondary text-xs px-3" onclick="removeRow(this)">🗑️</button>
+            </div>
+            <div class="flex gap-2">
+              <input type="text" class="input-field" placeholder="Sub-tugas 2: ...">
+              <button class="btn-secondary text-xs px-3" onclick="removeRow(this)">🗑️</button>
+            </div>
+            <div class="flex gap-2">
+              <input type="text" class="input-field" placeholder="Sub-tugas 3: ...">
+              <button class="btn-secondary text-xs px-3" onclick="removeRow(this)">🗑️</button>
+            </div>
+          </div>
+          <button class="btn-secondary text-xs mt-2" onclick="addRow('lkpd-dekomposisi')">➕ Tambah Sub-tugas</button>
+        </div>
+
+        <!-- Bagian 2: Pengenalan Pola -->
+        <div class="bg-amber-50 border-2 border-amber-200 rounded-xl p-5 mb-5">
+          <h3 class="font-bold text-amber-700 mb-2">2️⃣ Pengenalan Pola — Hambatan & Solusi Berulang</h3>
+          <p class="text-xs text-slate-600 mb-3">Identifikasi 2 pola kesalahan yang sering berulang saat membuat tugas desain/kelompok, lalu tentukan aturan pencegahan!</p>
+          <div class="space-y-3">
+            <div>
+              <label class="text-xs font-bold text-slate-600">Pola Masalah 1</label>
+              <input type="text" class="input-field mt-1" placeholder="Contoh: Desain dikerjakan di menit-menit akhir sehingga banyak typo">
+              <label class="text-xs font-bold text-slate-600 mt-2 block">Aturan Pencegahan 1</label>
+              <input type="text" class="input-field mt-1" placeholder="Contoh: Tetapkan deadline internal 1 hari sebelum tenggat">
+            </div>
+            <div>
+              <label class="text-xs font-bold text-slate-600">Pola Masalah 2</label>
+              <input type="text" class="input-field mt-1" placeholder="Contoh: Hanya 1 orang yang bekerja sementara anggota lain pasif">
+              <label class="text-xs font-bold text-slate-600 mt-2 block">Aturan Pencegahan 2</label>
+              <input type="text" class="input-field mt-1" placeholder="Contoh: Setiap anggota wajib punya tugas dan laporan progres">
+            </div>
+          </div>
+        </div>
+
+        <!-- Bagian 3: Abstraksi -->
+        <div class="bg-emerald-50 border-2 border-emerald-200 rounded-xl p-5 mb-5">
+          <h3 class="font-bold text-emerald-700 mb-2">3️⃣ Abstraksi — Saring Informasi Penting</h3>
+          <p class="text-xs text-slate-600 mb-3">Saringlah informasi wajib poster dan hal yang diabaikan saat diskusi awal!</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div>
+              <p class="text-xs font-bold text-emerald-700 mb-1">3 Informasi Wajib di Poster:</p>
+              <input type="text" class="input-field mb-2" placeholder="1. Nama & foto produk yang jelas">
+              <input type="text" class="input-field mb-2" placeholder="2. Harga & promo">
+              <input type="text" class="input-field" placeholder="3. Kontak pemesanan/media sosial">
+            </div>
+            <div>
+              <p class="text-xs font-bold text-red-600 mb-1">2 Hal Tidak Penting (Diabaikan):</p>
+              <input type="text" class="input-field mb-2" placeholder="1. Memperdebatkan hiasan background kecil sebelum teks utama selesai">
+              <input type="text" class="input-field" placeholder="2. ...">
+            </div>
+          </div>
+        </div>
+
+        <!-- Bagian 4: Algoritma -->
+        <div class="bg-pink-50 border-2 border-pink-200 rounded-xl p-5 mb-5">
+          <h3 class="font-bold text-pink-700 mb-2">4️⃣ Algoritma — Urutan Langkah Kerja</h3>
+          <p class="text-xs text-slate-600 mb-3">Susun urutan langkah kerja dari Hari ke-1 sampai Hari ke-3 beserta pembagian penanggung jawab!</p>
+          <div class="space-y-2">
+            <div class="flex gap-2 items-center">
+              <span class="text-xs font-bold text-pink-700 w-24">Hari 1 Pagi</span>
+              <input type="text" class="input-field" placeholder="Langkah...">
+              <input type="text" class="input-field w-28" placeholder="PJ: ...">
+            </div>
+            <div class="flex gap-2 items-center">
+              <span class="text-xs font-bold text-pink-700 w-24">Hari 1 Sore</span>
+              <input type="text" class="input-field" placeholder="Langkah...">
+              <input type="text" class="input-field w-28" placeholder="PJ: ...">
+            </div>
+            <div class="flex gap-2 items-center">
+              <span class="text-xs font-bold text-pink-700 w-24">Hari 2</span>
+              <input type="text" class="input-field" placeholder="Langkah...">
+              <input type="text" class="input-field w-28" placeholder="PJ: ...">
+            </div>
+            <div class="flex gap-2 items-center">
+              <span class="text-xs font-bold text-pink-700 w-24">Hari 3 Pagi</span>
+              <input type="text" class="input-field" placeholder="Langkah...">
+              <input type="text" class="input-field w-28" placeholder="PJ: ...">
+            </div>
+            <div class="flex gap-2 items-center">
+              <span class="text-xs font-bold text-pink-700 w-24">Hari 3 Sore</span>
+              <input type="text" class="input-field" placeholder="Langkah...">
+              <input type="text" class="input-field w-28" placeholder="PJ: ...">
+            </div>
+          </div>
+        </div>
+
+        <!-- Tombol Ekspor & Kirim -->
+        <div class="flex flex-wrap gap-3 justify-center mb-4">
+          <button class="btn-primary" onclick="eksporPDF()">📥 Ekspor ke PDF</button>
+          <button class="btn-primary" style="background: linear-gradient(135deg, #22c55e, #16a34a);" onclick="kirimKeDrive()">📤 Kirim ke Google Drive</button>
+          <button class="btn-secondary" onclick="simpanLokal()">💾 Simpan di Browser</button>
+        </div>
+        <p id="lkpd-feedback" class="text-center text-xs font-bold text-slate-600"></p>
+
+        <div class="flex gap-3 justify-between mt-6">
+          <button class="btn-secondary" onclick="goToPage('materi')">← Kembali</button>
+          <button class="btn-primary" onclick="goToPage('evaluasi')">Lanjut ke Evaluasi →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- HALAMAN 5: EVALUASI AKHIR                                  -->
+    <!-- ========================================================== -->
+    <section id="page-evaluasi" class="page">
+      <div class="bg-white/80 backdrop-blur rounded-2xl shadow-lg p-6 md:p-8">
+        <h2 class="text-2xl md:text-3xl font-extrabold text-purple-600 mb-2">
+          🏆 Evaluasi & Refleksi Akhir
+        </h2>
+        <p class="text-slate-500 mb-4 text-sm">Sintaks 5 PBL — Menganalisis & Mengevaluasi Proses Pemecahan Masalah</p>
+
+        <button class="audio-btn" onclick="bacaTeks('evaluasi-audio')">
+          🔊 Bacakan Kuis & Refleksi
+        </button>
+
+        <!-- Kuis -->
+        <div class="bg-purple-50 border-2 border-purple-200 rounded-xl p-5 mb-5" id="evaluasi-audio">
+          <h3 class="font-bold text-purple-700 mb-3">📝 Kuis Cepat</h3>
+          <div class="space-y-3" id="kuis-options">
+            <div>
+              <p class="text-sm font-semibold text-slate-700 mb-1">1. Memecah tugas poster menjadi sub-tugas kecil adalah contoh dari...</p>
+              <div class="space-y-1">
+                <div class="option-card text-xs" data-correct="false">A. Algoritma</div>
+                <div class="option-card text-xs" data-correct="true">B. Dekomposisi</div>
+                <div class="option-card text-xs" data-correct="false">C. Abstraksi</div>
+                <div class="option-card text-xs" data-correct="false">D. Pengenalan Pola</div>
+              </div>
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-slate-700 mb-1">2. Menyepakati warna dan font di awal untuk mencegah poster berantakan adalah contoh dari...</p>
+              <div class="space-y-1">
+                <div class="option-card text-xs" data-correct="false">A. Dekomposisi</div>
+                <div class="option-card text-xs" data-correct="false">B. Algoritma</div>
+                <div class="option-card text-xs" data-correct="true">C. Pengenalan Pola</div>
+                <div class="option-card text-xs" data-correct="false">D. Abstraksi</div>
+              </div>
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-slate-700 mb-1">3. Fokus pada informasi wajib poster (nama produk, harga, kontak) dan mengabaikan detail kecil adalah contoh dari...</p>
+              <div class="space-y-1">
+                <div class="option-card text-xs" data-correct="false">A. Pengenalan Pola</div>
+                <div class="option-card text-xs" data-correct="false">B. Dekomposisi</div>
+                <div class="option-card text-xs" data-correct="true">C. Abstraksi</div>
+                <div class="option-card text-xs" data-correct="false">D. Algoritma</div>
+              </div>
+            </div>
+          </div>
+          <button id="kuis-check" class="mt-3 bg-purple-500 hover:bg-purple-600 text-white font-bold px-5 py-2 rounded-full text-sm transition">✅ Periksa Jawaban</button>
+          <p id="kuis-feedback" class="mt-3 text-sm font-bold text-slate-600"></p>
+        </div>
+
+        <!-- Refleksi -->
+        <div class="bg-indigo-50 border-2 border-indigo-200 rounded-xl p-5 mb-5">
+          <h3 class="font-bold text-indigo-700 mb-3">🪞 Refleksi Diri</h3>
+          <p class="text-sm text-slate-600 mb-3">Pilih emoji yang mewakili perasaanmu setelah belajar:</p>
+          <div class="flex gap-3 mb-3" id="refleksi-emoji">
+            <button class="emoji-btn text-3xl p-2 rounded-xl hover:bg-indigo-100 transition" data-emoji="😊">😊</button>
+            <button class="emoji-btn text-3xl p-2 rounded-xl hover:bg-indigo-100 transition" data-emoji="🤔">🤔</button>
+            <button class="emoji-btn text-3xl p-2 rounded-xl hover:bg-indigo-100 transition" data-emoji="😅">😅</button>
+          </div>
+          <p id="refleksi-feedback" class="text-sm font-bold text-indigo-600"></p>
+        </div>
+
+        <!-- Rangkuman -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-5">
+          <div class="bg-sky-50 border-2 border-sky-200 rounded-xl p-4">
+            <h3 class="font-bold text-sky-700 mb-1">🧩 Dekomposisi</h3>
+            <p class="text-xs text-slate-600">Pecah masalah besar jadi bagian-bagian kecil yang mudah dikerjakan.</p>
+          </div>
+          <div class="bg-amber-50 border-2 border-amber-200 rounded-xl p-4">
+            <h3 class="font-bold text-amber-700 mb-1">🔍 Pengenalan Pola</h3>
+            <p class="text-xs text-slate-600">Cari kemiripan dengan pengalaman sebelumnya untuk menyelesaikan masalah baru.</p>
+          </div>
+          <div class="bg-emerald-50 border-2 border-emerald-200 rounded-xl p-4">
+            <h3 class="font-bold text-emerald-700 mb-1">🎯 Abstraksi</h3>
+            <p class="text-xs text-slate-600">Fokus pada hal penting, abaikan detail yang tidak perlu.</p>
+          </div>
+          <div class="bg-pink-50 border-2 border-pink-200 rounded-xl p-4">
+            <h3 class="font-bold text-pink-700 mb-1">📋 Algoritma</h3>
+            <p class="text-xs text-slate-600">Susun langkah urut yang jelas untuk mencapai tujuan.</p>
+          </div>
+        </div>
+
+        <div class="flex gap-3 justify-between">
+          <button class="btn-secondary" onclick="goToPage('lkpd')">← Kembali ke LKPD</button>
+          <button class="btn-primary" onclick="goToPage('beranda')">🏠 Kembali ke Beranda</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="text-center text-xs text-slate-500 py-6">
+    © 2026 — Media Pembelajaran Informatika Kelas VII | SMP Negeri 2 Yogyakarta
+  </footer>
+
+  <!-- ============================================================ -->
+  <!-- JAVASCRIPT                                                    -->
+  <!-- ============================================================ -->
+  <script>
+    // 1. NAVIGASI HALAMAN
+    const pages = ['beranda', 'kasus', 'materi', 'lkpd', 'evaluasi'];
+    const navButtons = document.querySelectorAll('.nav-btn');
+
+    function goToPage(pageId) {
+      pages.forEach(p => {
+        const el = document.getElementById('page-' + p);
+        if (el) el.classList.toggle('active', p === pageId);
+      });
+      navButtons.forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.page === pageId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    navButtons.forEach(btn => {
+      btn.addEventListener('click', () => goToPage(btn.dataset.page));
+    });
+
+    // 2. KONTROL UKURAN TEKS
+    let currentFontSize = 16;
+    const MIN_FONT = 12;
+    const MAX_FONT = 24;
+
+    function ubahUkuran(delta) {
+      if (delta === 0) {
+        currentFontSize = 16;
+      } else {
+        currentFontSize = Math.min(MAX_FONT, Math.max(MIN_FONT, currentFontSize + delta * 2));
+      }
+      document.documentElement.style.fontSize = currentFontSize + 'px';
+    }
+
+    // 3. AUDIO WEB SPEECH API
+    let audioEnabled = false;
+
+    function toggleAudioGlobal() {
+      audioEnabled = !audioEnabled;
+      const btn = document.getElementById('audio-global-btn');
+      if (audioEnabled) {
+        btn.textContent = '🔊 Audio: ON';
+        btn.classList.add('active');
+      } else {
+        btn.textContent = '🔊 Audio: OFF';
+        btn.classList.remove('active');
+        if (window.speechSynthesis) window.speechSynthesis.cancel();
+      }
+    }
+
+    function bacaTeks(elementId) {
+      if (!audioEnabled) {
+        alert('Aktifkan audio terlebih dahulu dengan menekan tombol "🔊 Audio: OFF" di pojok kanan atas!');
+        return;
+      }
+      if (!('speechSynthesis' in window)) {
+        alert('Browser kamu tidak mendukung fitur audio baca teks.');
+        return;
+      }
+      const el = document.getElementById(elementId);
+      if (!el) return;
+
+      window.speechSynthesis.cancel();
+      const teks = el.innerText.replace(/\s+/g, ' ').trim();
+      if (!teks) return;
+
+      const utterance = new SpeechSynthesisUtterance(teks);
+      utterance.lang = 'id-ID';
+      utterance.rate = 0.95;
+      utterance.pitch = 1;
+
+      const voices = window.speechSynthesis.getVoices();
+      const idVoice = voices.find(v => v.lang === 'id-ID' || v.lang.startsWith('id'));
+      if (idVoice) utterance.voice = idVoice;
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    // 4. TAB 4 PILAR
+    document.querySelectorAll('.tab-pilar').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab-pilar').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        document.querySelectorAll('.pilar-content').forEach(c => c.classList.remove('active'));
+        document.getElementById('pilar-' + tab.dataset.pilar).classList.add('active');
+      });
+    });
+
+    // 5. DEKOMPOSISI DRAG & DROP
+    let draggedItem = null;
+    document.querySelectorAll('#dekomposisi-items .drag-item').forEach(item => {
+      item.addEventListener('dragstart', (e) => {
+        draggedItem = item;
+        item.classList.add('opacity-50');
+        e.dataTransfer.effectAllowed = 'move';
+      });
+      item.addEventListener('dragend', () => {
+        item.classList.remove('opacity-50');
+        draggedItem = null;
+      });
+    });
+
+    document.querySelectorAll('#pilar-dekomposisi .drop-zone').forEach(zone => {
+      zone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        zone.classList.add('border-sky-500', 'bg-sky-100');
+      });
+      zone.addEventListener('dragleave', () => {
+        zone.classList.remove('border-sky-500', 'bg-sky-100');
+      });
+      zone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        zone.classList.remove('border-sky-500', 'bg-sky-100');
+        if (!draggedItem) return;
+        const answer = draggedItem.dataset.answer;
+        const zoneType = zone.dataset.zone;
+        const fb = document.getElementById('dekomposisi-feedback');
+        if (answer === zoneType) {
+          zone.innerHTML = '';
+          zone.appendChild(draggedItem);
+          zone.classList.add('border-green-500', 'bg-green-100');
+          draggedItem.setAttribute('draggable', 'false');
+          draggedItem.style.cursor = 'default';
+          fb.textContent = '✅ Hebat! Tugas berhasil dipecah dengan benar!';
+          fb.className = 'mt-2 text-xs font-bold text-green-600';
+        } else {
+          zone.classList.add('border-red-500', 'bg-red-100');
+          setTimeout(() => zone.classList.remove('border-red-500', 'bg-red-100'), 800);
+          fb.textContent = '❌ Belum tepat. Coba pikirkan lagi kotak yang sesuai!';
+          fb.className = 'mt-2 text-xs font-bold text-red-500';
+        }
+      });
+    });
+
+    // 6. POLA
+    document.querySelectorAll('#pola-options .option-card').forEach(opt => {
+      opt.addEventListener('click', () => {
+        document.querySelectorAll('#pola-options .option-card').forEach(o => o.classList.remove('correct', 'wrong'));
+        const fb = document.getElementById('pola-feedback');
+        if (opt.dataset.correct === 'true') {
+          opt.classList.add('correct');
+          fb.textContent = '🎉 Hebat! Kamu menemukan polanya!';
+          fb.className = 'mt-2 text-xs font-bold text-green-600';
+        } else {
+          opt.classList.add('wrong');
+          fb.textContent = '❌ Belum tepat. Cari situasi yang paling mirip!';
+          fb.className = 'mt-2 text-xs font-bold text-red-500';
+        }
+      });
+    });
+
+    // 7. ABSTRAKSI
+    document.getElementById('abstraksi-check').addEventListener('click', () => {
+      let correct = 0, wrong = 0;
+      document.querySelectorAll('#abstraksi-options .option-card').forEach(opt => {
+        const cb = opt.querySelector('input[type="checkbox"]');
+        const isCorrect = opt.dataset.correct === 'true';
+        opt.classList.remove('correct', 'wrong');
+        if (cb.checked && isCorrect) { opt.classList.add('correct'); correct++; }
+        else if (cb.checked && !isCorrect) { opt.classList.add('wrong'); wrong++; }
+        else if (!cb.checked && isCorrect) { opt.classList.add('wrong'); wrong++; }
+      });
+      const fb = document.getElementById('abstraksi-feedback');
+      if (wrong === 0) {
+        fb.textContent = '🎯 Tepat sekali! Kamu bisa memilah informasi penting!';
+        fb.className = 'mt-2 text-xs font-bold text-green-600';
+      } else {
+        fb.textContent = `❌ Masih ada ${wrong} pilihan yang belum tepat. Coba periksa lagi!`;
+        fb.className = 'mt-2 text-xs font-bold text-red-500';
+      }
+    });
+
+    // 8. ALGORITMA
+    const algoritmaList = document.getElementById('algoritma-list');
+    let draggedStep = null;
+
+    document.querySelectorAll('#algoritma-list .step-item').forEach(item => {
+      item.addEventListener('dragstart', (e) => {
+        draggedStep = item;
+        item.classList.add('opacity-50');
+        e.dataTransfer.effectAllowed = 'move';
+      });
+      item.addEventListener('dragend', () => {
+        item.classList.remove('opacity-50');
+        draggedStep = null;
+      });
+    });
+
+    algoritmaList.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      const afterElement = getDragAfterElement(algoritmaList, e.clientY);
+      if (draggedStep) {
+        if (afterElement == null) algoritmaList.appendChild(draggedStep);
+        else algoritmaList.insertBefore(draggedStep, afterElement);
+      }
+    });
+
+    function getDragAfterElement(container, y) {
+      const draggableElements = [...container.querySelectorAll('.step-item:not(.opacity-50)')];
+      return draggableElements.reduce((closest, child) => {
+        const box = child.getBoundingClientRect();
+        const offset = y - box.top - box.height / 2;
+        if (offset < 0 && offset > closest.offset) return { offset, element: child };
+        else return closest;
+      }, { offset: Number.NEGATIVE_INFINITY }).element;
+    }
+
+    document.getElementById('algoritma-check').addEventListener('click', () => {
+      const items = [...algoritmaList.querySelectorAll('.step-item')];
+      let allCorrect = true;
+      items.forEach((item, index) => {
+        item.classList.remove('border-green-500', 'bg-green-100', 'border-red-500', 'bg-red-100');
+        if (parseInt(item.dataset.order) === index + 1) {
+          item.classList.add('border-green-500', 'bg-green-100');
+        } else {
+          item.classList.add('border-red-500', 'bg-red-100');
+          allCorrect = false;
+        }
+      });
+      const fb = document.getElementById('algoritma-feedback');
+      if (allCorrect) {
+        fb.textContent = '🚀 Urutanmu tepat! Alur kerja rapi!';
+        fb.className = 'mt-2 text-xs font-bold text-green-600';
+      } else {
+        fb.textContent = '❌ Urutan belum tepat. Coba seret lagi!';
+        fb.className = 'mt-2 text-xs font-bold text-red-500';
+      }
+    });
+
+    // 9. LKPD TAMBAH HAPUS BARIS
+    function addRow(containerId) {
+      const container = document.getElementById(containerId);
+      const div = document.createElement('div');
+      div.className = 'flex gap-2';
+      div.innerHTML = `
+        <input type="text" class="input-field" placeholder="Sub-tugas baru: ...">
+        <button class="btn-secondary text-xs px-3" onclick="removeRow(this)">🗑️</button>
+      `;
+      container.appendChild(div);
+    }
+
+    function removeRow(btn) {
+      btn.parentElement.remove();
+    }
+
+    // 10. EKSPOR PDF & DRIVE
+    function eksporPDF() {
+      window.print();
+      document.getElementById('lkpd-feedback').textContent = '📥 Dialog cetak terbuka. Pilih "Save as PDF" untuk menyimpan!';
+      document.getElementById('lkpd-feedback').className = 'text-center text-xs font-bold text-green-600';
+    }
+
+    function kirimKeDrive() {
+      const driveLink = 'https://drive.google.com/drive/folders/1d7UA53jYfQBkVxt35BVkhUd3Mik60IxJ?usp=drive_link';
+      window.open(driveLink, '_blank');
+      document.getElementById('lkpd-feedback').textContent = '📤 Google Drive terbuka di tab baru. Unggah file PDF hasil ekspor ke folder tersebut!';
+      document.getElementById('lkpd-feedback').className = 'text-center text-xs font-bold text-green-600';
+    }
+
+    function simpanLokal() {
+      const data = {
+        namaKelompok: document.getElementById('nama-kelompok').value,
+        anggota: document.getElementById('anggota-kelompok').value,
+        produk: document.getElementById('produk-kelompok').value,
+      };
+      localStorage.setItem('lkpd-bk', JSON.stringify(data));
+      document.getElementById('lkpd-feedback').textContent = '💾 Data tersimpan di browser!';
+      document.getElementById('lkpd-feedback').className = 'text-center text-xs font-bold text-green-600';
+    }
+
+    window.addEventListener('load', () => {
+      const saved = localStorage.getItem('lkpd-bk');
+      if (saved) {
+        const data = JSON.parse(saved);
+        document.getElementById('nama-kelompok').value = data.namaKelompok || '';
+        document.getElementById('anggota-kelompok').value = data.anggota || '';
+        document.getElementById('produk-kelompok').value = data.produk || '';
+      }
+    });
+
+    // 11. KUIS
+    document.getElementById('kuis-check').addEventListener('click', () => {
+      let correct = 0, total = 0;
+      document.querySelectorAll('#kuis-options .option-card').forEach(opt => {
+        if (opt.classList.contains('correct') || opt.classList.contains('wrong')) {
+          total++;
+          if (opt.classList.contains('correct')) correct++;
+        }
+      });
+      const fb = document.getElementById('kuis-feedback');
+      if (total === 0) {
+        fb.textContent = '⚠️ Pilih jawaban terlebih dahulu!';
+        fb.className = 'mt-3 text-sm font-bold text-amber-600';
+      } else if (correct === total) {
+        fb.textContent = `🎉 Sempurna! ${correct}/${total} jawaban benar!`;
+        fb.className = 'mt-3 text-sm font-bold text-green-600';
+      } else {
+        fb.textContent = `📊 ${correct}/${total} jawaban benar. Coba periksa lagi!`;
+        fb.className = 'mt-3 text-sm font-bold text-amber-600';
+      }
+    });
+
+    document.querySelectorAll('#kuis-options .option-card').forEach(opt => {
+      opt.addEventListener('click', () => {
+        const parent = opt.parentElement;
+        parent.querySelectorAll('.option-card').forEach(o => o.classList.remove('correct', 'wrong'));
+        if (opt.dataset.correct === 'true') opt.classList.add('correct');
+        else opt.classList.add('wrong');
+      });
+    });
+
+    // 12. REFLEKSI
+    document.querySelectorAll('#refleksi-emoji .emoji-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#refleksi-emoji .emoji-btn').forEach(b => b.classList.remove('bg-indigo-200', 'scale-110'));
+        btn.classList.add('bg-indigo-200', 'scale-110');
+        const fb = document.getElementById('refleksi-feedback');
+        const emoji = btn.dataset.emoji;
+        if (emoji === '😊') fb.textContent = '🎉 Keren! Kamu sudah paham berpikir komputasional!';
+        else if (emoji === '🤔') fb.textContent = '💪 Tidak apa-apa! Coba baca ulang bagian yang belum jelas, ya!';
+        else fb.textContent = '📚 Semangat! Belajar butuh proses. Kamu pasti bisa!';
+        fb.className = 'text-sm font-bold text-indigo-600';
+      });
+    });
+  </script>
+</body>
+</html>
